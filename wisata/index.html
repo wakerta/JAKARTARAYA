@@ -221,8 +221,8 @@
     align-items: center;
     padding: 1rem;
 }
-.modal-box {
-    background: #fff;
+.modal-content {
+    background: #fffff;
     max-width: 650px;
     width: 100%;
     max-height: 85vh;
@@ -242,16 +242,16 @@
     cursor: pointer;
 }
 .close-btn:hover { color: #000; }
-.modal-box img {
+.modal-content img {
     width: 100%;
     height: 240px;
     object-fit: cover;
     border-radius: 8px;
     margin-bottom: 1rem;
 }
-.modal-box h2 { margin-bottom: 0.5rem; color: #111; }
-.modal-box h4 { margin-top: 1rem; margin-bottom: 0.3rem; color: #d4941c; }
-.modal-box ul { padding-left: 1.2rem; }
+.modal-content h2 { margin-bottom: 0.5rem; color: #111; }
+.modal-content h4 { margin-top: 1rem; margin-bottom: 0.3rem; color: #d4941c; }
+.modal-content ul { padding-left: 1.2rem; }
 
     </style>
 </head>     
@@ -425,7 +425,7 @@
 
      <!-- MODAL 1: MONAS -->
     <div id="modal-monas" class="modal" onclick="tutupLuar(event, 'modal-monas')">
-        <div class="modal-box">
+        <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-monas')">&times;</span>
             <img src="monas.jpg" alt="Monumen Nasional">
             <h2>Monumen Nasional (Monas)</h2>
@@ -448,7 +448,7 @@
 
     <!-- MODAL 2: KOTA TUA -->
     <div id="modal-kotatua" class="modal" onclick="tutupLuar(event, 'modal-kotatua')">
-        <div class="modal-box">
+        <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-kotatua')">&times;</span>
             <img src="kotatua.jpg" alt="Kawasan Kota Tua Jakarta">
             <h2>Kawasan Kota Tua Jakarta</h2>
@@ -471,7 +471,7 @@
 
     <!-- MODAL 3: TMII -->
     <div id="modal-tmii" class="modal" onclick="tutupLuar(event, 'modal-tmii')">
-        <div class="modal-box">
+        <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-tmii')">&times;</span>
             <img src="tamanmini.jpg" alt="Taman Mini Indonesia Indah">
             <h2>Taman Mini Indonesia Indah (TMII)</h2>
@@ -494,7 +494,7 @@
 
     <!-- MODAL 4: ANCOL -->
     <div id="modal-ancol" class="modal" onclick="tutupLuar(event, 'modal-ancol')">
-        <div class="modal-box">
+        <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-ancol')">&times;</span>
             <img src="../ancol.jpg" alt="Taman Impian Jaya Ancol">
             <h2>Taman Impian Jaya Ancol</h2>
@@ -517,7 +517,7 @@
 
     <!-- MODAL 5: KEPULAUAN SERIBU -->
     <div id="modal-seribu" class="modal" onclick="tutupLuar(event, 'modal-seribu')">
-        <div class="modal-box">
+        <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-seribu')">&times;</span>
             <img src="../pulauseribu.jpg" alt="Kepulauan Seribu">
             <h2>Kepulauan Seribu</h2>
@@ -573,7 +573,7 @@
         <!-- KULINER 1: KERAK TELOR -->
         <div class="card card-clickable" id="kerak" onclick="bukaModal('modal-kerak')">
             <img src="../keraktelor.jpg" alt="Kerak Telor">
-             <div class="card-box">
+             <div class="card-content">
                 <h3>Kerak Telor</h3>
                 <p>Makanan ikonik khas Betawi berbahan beras ketan putih, telur ayam atau bebek, ebi sangrai, dan serundeng kelapa gurih.</p>
                 <div class="tiket-info">
@@ -811,7 +811,7 @@
 </div>
     <!-- MODAL 1: ONDEL-ONDEL -->
 <div id="modal-ondelondel" class="modal">
-   <div class="card-content">
+   <div class="modal-content">
         <span class="close-btn" onclick="tutupModal('modal-ondelondel')">&times;</span>
         <h2>Ondel-ondel</h2>
         <img src="../ondelondel.jpg" alt="Ondel-ondel" style="width:100%; border-radius:8px; margin:15px 0;">
