@@ -932,18 +932,22 @@
 
     <!-- JAVASCRIPT UNTUK BUKA & TUTUP DETAIL -->
     <script>
-        function bukaModal(id) {
-            document.getElementById(id).style.display = 'flex';
+    function bukaModal(id) {
+        document.getElementById(id).style.display = "flex";
+    }
+
+    function tutupModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    // Menutup popup saat mengklik area gelap di luar kotak putih
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = "none";
         }
-        function tutupModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-        function tutupLuar(event, id) {
-            if (event.target.id === id) {
-                tutupModal(id);
-            }
-        }
-    </script>
+    };
+</script>
+
    
 <a href="#top" class="btn-top" title="Kembali ke Atas">↑</a>
 </body>
