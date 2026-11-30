@@ -59,9 +59,35 @@
             display: block;
         }
 
-        .card-content {
-            padding: 1.5rem;
-        }
+        .card-content, .card-body {
+    padding: 0.9rem; /* Jarak dalam kartu lebih ringkas */
+}
+
+.card-content h3, .card-body h3 {
+    font-size: 1rem; /* Ukuran judul pas untuk 6 kolom */
+    margin-bottom: 0.4rem;
+}
+
+.card-content p, .card-body p {
+    font-size: 0.8rem; /* Ukuran teks lebih kecil & proporsional */
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Potong teks otomatis setelah 3 baris */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+}
+
+.tiket-info {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem; /* Info tiket lebih ringkas */
+}
+
+.btn-detail {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+    margin-top: 0.6rem;
+}
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
