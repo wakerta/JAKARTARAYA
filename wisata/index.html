@@ -13,25 +13,32 @@
     justify-content: center;
 }
 
-.thumb {
-    width: 60px;
-    height: 45px;
+.gallery-thumbs {
+    display: flex !important;
+    gap: 10px;
+    margin-top: 12px;
+    justify-content: center;
+}
+
+.gallery-thumbs .thumb {
+    width: 75px !important;
+    height: 55px !important;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 5px;
     cursor: pointer;
     opacity: 0.6;
     border: 2px solid transparent;
-    transition: 0.2s;
 }
-.thumb:hover,
-.thumb.active {
+
+.gallery-thumbs .thumb:hover,
+.gallery-thumbs .thumb.active {
     opacity: 1;
     border-color: #d97706;
 }
 
 .gallery-main img {
-    width: 100%;
-    max-height: 400px;
+    width: 100% !important;
+    height: 320px !important;
     object-fit: cover;
     border-radius: 8px;
 }
