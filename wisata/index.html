@@ -243,15 +243,36 @@
     cursor: pointer;
 }
 .close-btn:hover { color: #000; }
-.modal-content img {
+.modal-content img
+.modal-box img,
+.modal .card-content img {
     width: 100%;
     height: 240px;
     object-fit: cover;
     border-radius: 8px;
     margin-bottom: 1rem;
 }
-.modal-content h2 { margin-bottom: 0.5rem; color: #111; }
-.modal-content h4 { margin-top: 1rem; margin-bottom: 0.3rem; color: #d4941c; }
+.modal-content h2,
+.modal-box h2,
+.modal .card-content h2 {
+    margin-bottom: 0.5rem;
+    color: #111111;
+    }
+.modal-content h4,
+.modal-box h4,
+.modal .card-content h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+    color: #d4941c;
+}
+.modal-content p,
+.modal-box p,
+.modal .card-content p,
+.modal-content li,
+.modal-box li,
+.modal .card-content li {
+    color: #333333;
+}
 .modal-content ul { padding-left: 1.2rem; }
 
     </style>
