@@ -6,6 +6,36 @@
     <title>Jakarta Destinations</title>
     
     <style>
+        .gallery-thumbs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 15px 0;
+    justify-content: center;
+}
+
+.thumb {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.6;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+.thumb:hover,
+.thumb.active {
+    opacity: 1;
+    border-color: #d97706;
+}
+
+.gallery-main img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
         /* Tombol Kembali ke Atas */
 .btn-top {
     position: fixed;
@@ -374,11 +404,12 @@
    <div class="card card-clickable" id="monas" onclick="bukaModal('modal-monas')">
         <img src="monas.jpg" alt="Monumen Nasional">
         <div class="card-content">
-            <h3>Monumen Nasional (Monas)</h3>
-            <p>Ikon kemerdekaan Indonesia setinggi 132 meter dengan museum sejarah dan pelataran puncak panorama kota Jakarta.</p>
-             <span class="btn-detail">Klik untuk Detail Lengkap →</span>
-        </div>
+        <h3>Monumen Nasional (Monas)</h3>
+        <p>Ikon kemerdekaan Indonesia setinggi 132 meter dengan museum sejarah dan pelataran panorama kota Jakarta.</p>
+        <span class="btn-detail">Klik untuk Detail Lengkap &rarr;</span>
     </div>
+</div>
+
 
     <!-- KARTU 2: KOTA TUA -->
     <div class="card card-clickable" id="kotatua" onclick="bukaModal('modal-kotatua')">
@@ -435,7 +466,18 @@
     <div id="modal-monas" class="modal" onclick="tutupLuar(event, 'modal-monas')">
         <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-monas')">&times;</span>
-            <img src="monas.jpg" alt="Monumen Nasional">
+                        <!-- Gambar Utama -->
+            <div class="gallery-main">
+                <img id="main-gallery-img" src="monas.jpg" alt="Galeri Monas">
+            </div>
+
+            <!-- Deretan Thumbnail -->
+            <div class="gallery-thumbs">
+                <img src="monas.jpg" onclick="gantiGambar(this)" class="thumb active">
+                <img src="monas1.jpg" onclick="gantiGambar(this)" class="thumb">
+                <img src="monasbiru.jpg" onclick="gantiGambar(this)" class="thumb">
+            </div>
+
             <h2>Monumen Nasional (Monas)</h2>
             <p><strong>Lokasi:</strong> Gambir, Jakarta Pusat (Kawasan Medan Merdeka seluas 80 hektare).</p>
             <h4>1. Sejarah Singkat</h4>
@@ -915,23 +957,31 @@
         <p><strong>Keunikan Visual:</strong> Dipengaruhi budaya pesisir, Tionghoa, Arab, dan Belanda, Batik Betawi dikenal memiliki warna-warna terang seperti merah, hijau, kuning, dan oranye yang melambangkan keceriaan masyarakat Jakarta.</p>
         <p><strong>Motif Populer:</strong> Motif Loreng Ondel-ondel, Nusa Kelapa, Ciliwung, Rasamala, Salakanagara, serta Tumpal (pucuk rebung) di bagian tepi kain.</p>
     <div class="tiket-info">
-                    <strong>Informasi & Lokasi Populer:</strong>
-                    <ul>
-                        <li>Ciri Khas: Warna Cerah & Motif Pesisir Betawi</li>
-                        <li>Lokasi: Sentra Batik Terogong Cilandak & Museum Tekstil</li>
-                    </ul>
+             <strong>Informasi & Lokasi Populer:</strong>
+             <ul>
+                 <li>Ciri Khas: Warna Cerah & Motif Pesisir Betawi</li>
+                 <li>Lokasi: Sentra Batik Terogong Cilandak & Museum Tekstil</li>
+             </ul>
        </div>
     </div>
 </div>
 
-
     <footer id="about">
-    <p>&copy; 2026 Jakarta Destinations - Proyek Wisata Jakarta Raya</p>
-</footer>
-
-
-    <!-- JAVASCRIPT UNTUK BUKA & TUTUP DETAIL -->
+        <p>&copy; 2026 Jakarta Destinations - Proyek Wisata Jakarta Raya</p>
+    
+    </footer>
+<!-- JAVASCRIPT UNTUK BUKA & TUTUP DETAIL SERTA GALERI -->
     <script>
+        function gantiGambar(element) {
+            // Ubah sumber gambar utama sesuai thumbnail yang diklik
+            const mainImg = document.getElementById("main-gallery-img");
+            mainImg.src = element.src;
+
+            // Atur efek aktif pada thumbnail
+            document.querySelectorAll(".thumb").forEach(img => img.classList.remove("active"));
+            element.classList.add("active");
+        }
+    
     function bukaModal(id) {
         document.getElementById(id).style.display = "flex";
     }
