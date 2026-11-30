@@ -39,11 +39,11 @@
         }     
 .destinations-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Membuat kartu otomatis berjejer ke samping */
-    gap: 2rem;             /* Jarak rapi antar-kartu */
-    max-width: 1200px;     /* Lebar area konten agar tidak terlalu sempit di tengah */
+    grid-template-columns: repeat(6, 1fr); /* Membuat 6 kartu berjejer 1 baris */
+    gap: 1rem;             /* Jarak dirapatkan sedikit agar 6 kartu muat rapi */
+    max-width: 1400px;     /* Area diperlebar agar teks di dalam 6 kartu tidak terlalu sempit */
     margin: 3rem auto;
-    padding: 0 5%;
+    padding: 0 3%;
 }
    .card {
             background: #ffffff;
@@ -274,13 +274,20 @@
     color: #333333;
 }
 .modal-content ul { padding-left: 1.2rem; }
+    @media (max-width: 1100px) {
+        .destinations-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 650px) {
+        .destinations-grid { grid-template-columns: repeat(1, 1fr); }
+    }
+</style>
+</head>
 
-    </style>
-</head>     
 <body id="top">
 
     <!-- Navigasi Atas -->
     <nav>
+
         <a href="#" class="logo">Jakarta<span>DESTINATIONS</span></a>
        <ul class="nav-links">
     <li class="dropdown">
