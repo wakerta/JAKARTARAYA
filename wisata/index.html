@@ -386,6 +386,26 @@
     .hero h1 {
         font-size: 2rem;
     }
+
+    /* Gambar kartu lebih pendek agar nyaman dilihat di HP */
+    .destinations-grid .card img {
+        height: 145px !important;
+        object-fit: cover !important;
+    }
+
+    /* Gambar galeri utama tidak terlalu tinggi di HP */
+    .gallery-main img {
+        height: 210px !important;
+        object-fit: cover !important;
+    }
+
+    /* Gambar di dalam popup menyesuaikan layar HP */
+    .modal-content img,
+    .modal-box img,
+    .modal .card-content img {
+        height: 180px !important;
+        object-fit: cover !important;
+    }
 }
 
            
