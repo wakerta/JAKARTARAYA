@@ -4,18 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakarta Destinations</title>
-    
+
     <style>
         .gallery-thumbs {
-    display: flex;
-    gap: 8px;
-    padding: 10px 15px 0;
-    justify-content: center;
-}
-
-.gallery-thumbs {
     display: flex !important;
     gap: 10px;
+    padding: 10px 15px 0;
     margin-top: 12px;
     justify-content: center;
 }
@@ -74,7 +68,7 @@
             height: 180px !important;
             object-fit: cover !important;
             display: block;
-        }     
+        }
 .destinations-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr); /* Membuat 6 kartu berjejer 1 baris */
@@ -148,7 +142,7 @@
         .nav-links { display: flex; gap: 1.8rem; list-style: none; }
         .nav-links a { color: white; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
         .nav-links a:hover { color: #f5b942; }
-        
+
 /* Dropdown Menu Destinations */
 .dropdown {
     position: relative;
@@ -292,7 +286,7 @@
         }
 
         /* Responsif untuk layar HP */
-       
+
 /* RESPONSIVE MENU HP - DESAIN RAPI */
 @media (max-width: 768px) {
 
@@ -420,7 +414,6 @@
     }
 }
 
-           
         /* Membuat kartu Monas terlihat bisa diklik */
 .card-clickable {
     cursor: pointer;
@@ -550,7 +543,7 @@
             <li><a href="#lupis">Lupis</a></li>
             <li><a href="#selendangmayang">Selendang Mayang</a></li>
        </ul>
-    </li> 
+    </li>
                    <li class="dropdown">
           <a href="#budaya">Budaya ▾</a>
           <ul class="dropdown-menu">
@@ -580,7 +573,7 @@
             <p>Pilih tujuan wisata favorit Anda beserta informasi harga tiket masuk terbaru</p>
         </div>
         <!-- Wadah Utama Semua Kartu (Grid / Flex) -->
-        
+
 <div class="destinations-grid"> <!-- sesuaikan nama class pembungkus luar dengan CSS kamu -->
         <!-- KARTU 1: MONAS -->
    <div class="card card-clickable" id="monas" onclick="bukaModal('modal-monas')">
@@ -591,7 +584,6 @@
         <span class="btn-detail">Klik untuk Detail Lengkap &rarr;</span>
     </div>
 </div>
-
 
     <!-- KARTU 2: KOTA TUA -->
     <div class="card card-clickable" id="kotatua" onclick="bukaModal('modal-kotatua')">
@@ -607,7 +599,7 @@
         <img src="tamanmini.jpg" alt="Taman Mini Indonesia Indah">
         <div class="card-content">
             <h3>Taman Mini Indonesia Indah</h3>
-            <p>Taman rekreasi budaya yang merangkum kekayaan rumah adat, museum, kereta gantung, dan pertunjukan Nusantara.</p>        
+            <p>Taman rekreasi budaya yang merangkum kekayaan rumah adat, museum, kereta gantung, dan pertunjukan Nusantara.</p>
              <span class="btn-detail">Klik untuk Detail Lengkap →</span>
         </div>
  </div>
@@ -617,7 +609,7 @@
         <div class="card-content">
             <h3>Taman Impian Ancol</h3>
             <p>Taman Impian Jaya Ancol adalah kawasan wisata dan rekreasi terpadu di pesisir Jakarta Utara (Kecamatan Pademangan) yang berdiri sejak tahun 1966. Kawasan seluas sekitar 552 hektare ini memadukan wisata pantai, taman hiburan, edukasi satwa, hingga ruang terbuka hijau.</p>
-            
+
              <span class="btn-detail">Klik untuk Detail Lengkap →</span>
         </div>
  </div>
@@ -627,7 +619,7 @@
         <div class="card-content">
             <h3>Kepulauan Seribu</h3>
             <p>Kabupaten administrasi di Provinsi DKI Jakarta yang terdiri dari gugusan pulau di utara daratan Jakarta. Wilayah ini mencakup sekitar 110–113 pulau (dengan 11 pulau berpenghuni) serta kawasan Taman Nasional Kepulauan Seribu.</p>
-            
+
              <span class="btn-detail">Klik untuk Detail Lengkap →</span>
         </div>
 </div>
@@ -636,8 +628,8 @@
         <img src="../ragunan.jpg" alt="Kebun Binatang Ragunan">
         <div class="card-content">
             <h3>Ragunan</h3>
-            <p>kebun binatang dan kawasan ruang terbuka hijau seluas sekitar 147 hektare di Jl. Harsono RM No. 1, Ragunan, Jakarta Selatan</p>            
-             
+            <p>kebun binatang dan kawasan ruang terbuka hijau seluas sekitar 147 hektare di Jl. Harsono RM No. 1, Ragunan, Jakarta Selatan</p>
+
              <span class="btn-detail">Klik untuk Detail Lengkap →</span>
         </div>
     </div>
@@ -716,7 +708,7 @@
         </div>
     </div>
 </div>
-        
+
     <!-- MODAL 3: TMII -->
     <div id="modal-tmii" class="modal" onclick="tutupLuar(event, 'modal-tmii')">
         <div class="modal-content">
@@ -747,7 +739,7 @@
         </div>
     </div>
 </div>
-    
+
     <!-- MODAL 4: ANCOL -->
     <div id="modal-ancol" class="modal" onclick="tutupLuar(event, 'modal-ancol')">
         <div class="modal-content">
@@ -777,7 +769,7 @@
         </div>
     </div>
 </div>
-    
+
     <!-- MODAL 5: KEPULAUAN SERIBU -->
     <div id="modal-seribu" class="modal" onclick="tutupLuar(event, 'modal-seribu')">
         <div class="modal-content">
@@ -813,7 +805,7 @@
             <img src="../ragunan.jpg" alt="Taman Margasatwa Ragunan">
             <h2>Taman Margasatwa Ragunan</h2>
             <p><strong>Lokasi:</strong> Jl. Harsono RM No. 1, Ragunan, Pasar Minggu, Jakarta Selatan (Luas kawasan ±147 hektare).</p>
-            
+
             <h4>1. Sejarah Singkat</h4>
             <p>Didirikan pada 19 September 1864 dengan nama <em>Planten en Dierentuin</em> di kawasan Cikini sebelum dipindahkan ke Ragunan pada tahun 1966. Ragunan merupakan kebun binatang pertama di Indonesia yang dihuni lebih dari 2.000 ekor satwa dan puluhan ribu pohon rindang.</p>
 
@@ -852,7 +844,7 @@
              <div class="card-content">
                 <h3>Kerak Telor</h3>
                 <p>Makanan ikonik khas Betawi berbahan beras ketan putih, telur ayam atau bebek, ebi sangrai, dan serundeng kelapa gurih.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -862,7 +854,7 @@
             <div class="card-content">
                 <h3>Gado-gado Betawi</h3>
                 <p>Sajian sayuran segar rebus, lontong, tahu, tempe, dan telur yang disiram bumbu kacang kental beraroma jeruk limau.</p>
-               
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -873,7 +865,7 @@
             <div class="card-content">
                 <h3>Putu Mayang</h3>
                 <p>Kue tradisional berbentuk gulungan mi warna-warni dari tepung beras yang disajikan dengan kuah kinca gula merah dan santan.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -899,7 +891,7 @@
         </div>
     </div>
 </section>
-    
+
     <!-- BAGIAN BUDAYA JAKARTA -->
 <section id="budaya" class="section">
     <div class="section-header">
@@ -913,7 +905,7 @@
             <div class="card-content">
                 <h3>Ondel-ondel</h3>
                 <p>Pertunjukan rakyat Betawi berupa boneka raksasa setinggi sekitar 2,5 meter yang melambangkan leluhur penjaga kampung dan penolak bala.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -924,7 +916,7 @@
             <div class="card-content">
                 <h3>Lenong Betawi</h3>
                 <p>Teater tradisional Betawi yang diiringi musik gambang kromong, membawakan kisah rakyat atau kehidupan sehari-hari dengan dialog jenaka.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -935,7 +927,7 @@
             <div class="card-content">
                 <h3>Tanjidor</h3>
                 <p>Kesenian orkes musik tiup tradisional khas Betawi yang biasa dimainkan untuk mengiringi arak-arakan pengantin maupun pesta rakyat.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -946,7 +938,7 @@
             <div class="card-content">
                 <h3>Palang Pintu</h3>
                 <p>Tradisi upacara pernikahan adat Betawi yang memadukan adu berbalas pantun jenaka dan demonstrasi silat sebelum mempelai pria diizinkan masuk.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
@@ -957,12 +949,12 @@
             <div class="card-content">
                 <h3>Batik Betawi</h3>
                 <p>Kain batik khas Jakarta dengan ciri warna cerah mencolok dan motif ikonik seperti Ondel-ondel, Monas, Nusa Kelapa, serta Pucuk Rebung.</p>
-                
+
                 <span class="btn-detail">Klik untuk Detail Lengkap →</span>
             </div>
         </div>
     </div>
-    
+
 </section>
 
            <!-- MODAL KULINER 1: KERAK TELOR -->
@@ -979,7 +971,7 @@
                     <ul>
                         <li>Harga: Rp25.000 – Rp35.000 / porsi</li>
                         <li>Lokasi: Area Monas, Kota Tua, & Setu Babakan</li>
-                    </ul> 
+                    </ul>
        </div>
    </div>
 </div>
@@ -999,7 +991,7 @@
                         <li>Harga: Rp20.000 – Rp40.000 / porsi</li>
                         <li>Lokasi: Gado-gado Bonbin (Cikini) & Boplo</li>
                     </ul>
-       </div>   
+       </div>
   </div>
 </div>
 
@@ -1017,7 +1009,7 @@
                     <ul>
                         <li>Harga: Rp10.000 – Rp20.000 / porsi</li>
                         <li>Lokasi: Pasar Kue Subuh Senen & Setu Babakan</li>
-                    </ul> 
+                    </ul>
        </div>
    </div>
 </div>
@@ -1037,7 +1029,7 @@
                         <li>Harga: Rp10.000 – Rp15.000 / porsi</li>
                         <li>Lokasi: Pasar Tradisional & Kuliner Pagi Jakarta</li>
                     </ul>
-         </div>  
+         </div>
     </div>
 </div>
 
@@ -1057,9 +1049,9 @@
                         <li>Lokasi: Kawasan Kota Tua & Pekan Raya Jakarta</li>
                     </ul>
           </div>
-     </div>  
+     </div>
   </div>
-      
+
     <!-- MODAL 1: ONDEL-ONDEL -->
 <div id="modal-ondelondel" class="modal">
    <div class="modal-content">
@@ -1152,7 +1144,7 @@
 
     <footer id="about">
         <p>&copy; 2026 Jakarta Destinations - Proyek Wisata Jakarta Raya</p>
-    
+
     </footer>
 <!-- JAVASCRIPT UNTUK BUKA & TUTUP DETAIL SERTA GALERI -->
     <script>
@@ -1165,7 +1157,7 @@
             document.querySelectorAll(".thumb").forEach(img => img.classList.remove("active"));
             element.classList.add("active");
         }
-    
+
     function bukaModal(id) {
         // Pastikan menu hamburger tertutup saat detail destinasi dibuka
         const menuHp = document.querySelector(".nav-links");
@@ -1235,7 +1227,6 @@ if (menuToggle && navLinks) {
 }
 </script>
 
-   
 <a href="#top" class="btn-top" title="Kembali ke Atas">↑</a>
 </body>
 </html>
