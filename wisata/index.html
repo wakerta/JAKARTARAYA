@@ -1188,6 +1188,19 @@ if (menuToggle && navLinks) {
         });
     });
 
+    // Tutup menu jika pengguna mengklik area di luar menu
+    document.addEventListener("click", function (event) {
+        if (
+            navLinks.classList.contains("is-open") &&
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            navLinks.classList.remove("is-open");
+            menuToggle.classList.remove("is-active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+
     // Tutup menu dengan tombol Escape
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
