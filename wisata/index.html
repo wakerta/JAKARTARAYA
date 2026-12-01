@@ -246,10 +246,92 @@
         .tiket-info ul { padding-left: 1.1rem; margin-top: 0.3rem; color: #333; }
 
         footer { background: #1a1a1a; color: #ccc; text-align: center; padding: 2rem 1rem; margin-top: 4rem; font-size: 0.9rem; }
+/* Tombol hamburger: hanya tampil pada layar HP */
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            padding: 9px;
+            border: 1px solid rgba(255,255,255,0.55);
+            border-radius: 8px;
+            background: rgba(0,0,0,0.35);
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            z-index: 1002;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            border-radius: 3px;
+            background: #fff;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .menu-toggle.is-active span:first-child {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .menu-toggle.is-active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.is-active span:last-child {
+            transform: translateY(-8px) rotate(-45deg);
+        }
 
         /* Responsif untuk layar HP */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
+            nav {
+                padding: 1rem 5%;
+                align-items: center;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 5%;
+                right: 5%;
+                max-height: 72vh;
+                overflow-y: auto;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+                padding: 1rem 1.2rem;
+                margin: 0;
+                list-style: none;
+                background: rgba(10, 24, 31, 0.97);
+                border: 1px solid rgba(255,255,255,0.15);
+                border-radius: 10px;
+                box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+                z-index: 1001;
+            }
+            .nav-links.is-open {
+                display: flex;
+            }
+            .nav-links > li > a {
+                display: block;
+                padding: 0.45rem 0;
+                font-size: 1rem;
+            }
+            /* Submenu ditampilkan di dalam panel agar mudah disentuh */
+            .dropdown-menu {
+                display: block;
+                position: static;
+                min-width: 0;
+                padding: 0.15rem 0 0.35rem 0.8rem;
+                margin: 0;
+                background: transparent;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .dropdown-menu li a {
+                padding: 0.45rem 0.6rem;
+                white-space: normal;
+                font-size: 0.9rem;
+            }
             .hero h1 { font-size: 2rem; }
         }
         /* Membuat kartu Monas terlihat bisa diklik */
