@@ -436,6 +436,13 @@
     <nav>
 
         <a href="#" class="logo">Jakarta<span>DESTINATIONS</span></a>
+        <button class="menu-toggle" type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
        <ul class="nav-links">
     <li class="dropdown">
         <a href="#destinations">Destinations ▾</a>
@@ -1086,6 +1093,18 @@
             event.target.style.display = "none";
         }
     };
+        // MENU HAMBURGER HP
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        const terbuka = navLinks.classList.toggle("is-open");
+
+        menuToggle.classList.toggle("is-active", terbuka);
+        menuToggle.setAttribute("aria-expanded", terbuka);
+    });
+}
 </script>
 
    
