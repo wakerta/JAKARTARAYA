@@ -425,7 +425,6 @@
 }
 .modal-content, .modal-box, .modal .card-content {
     background: #ffffff !important;
-    background: #fffff;
     max-width: 650px;
     width: 100%;
     max-height: 85vh;
@@ -445,7 +444,7 @@
     cursor: pointer;
 }
 .close-btn:hover { color: #000; }
-.modal-content img
+.modal-content img,
 .modal-box img,
 .modal .card-content img {
     width: 100%;
@@ -954,7 +953,7 @@
 
 <!-- MODAL KULINER 2: GADO-GADO -->
 <div id="modal-gadogado" class="modal" onclick="tutupLuar(event, 'modal-gadogado')">
-  • <div class="modal-content">
+  <div class="modal-content">
         <span class="close-btn" onclick="tutupModal('modal-gadogado')">&times;</span>
         <img src="../gadogado.jpg" alt="Gado-gado">
         <h2>Gado-gado Betawi</h2>
@@ -1158,6 +1157,24 @@ if (menuToggle && navLinks) {
 
         menuToggle.classList.toggle("is-active", terbuka);
         menuToggle.setAttribute("aria-expanded", terbuka);
+    });
+
+    // Tutup menu setelah salah satu tautan dipilih
+    navLinks.querySelectorAll("a").forEach(function (tautan) {
+        tautan.addEventListener("click", function () {
+            navLinks.classList.remove("is-open");
+            menuToggle.classList.remove("is-active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    // Tutup menu dengan tombol Escape
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            navLinks.classList.remove("is-open");
+            menuToggle.classList.remove("is-active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
     });
 }
 </script>
