@@ -433,7 +433,7 @@
 .modal {
     display: none; /* Tersembunyi sebelum diklik */
     position: fixed;
-    z-index: 100;
+    z-index: 2000;
     left: 0;
     top: 0;
     width: 100%;
@@ -1154,6 +1154,16 @@
         }
     
     function bukaModal(id) {
+        // Pastikan menu hamburger tertutup saat detail destinasi dibuka
+        const menuHp = document.querySelector(".nav-links");
+        const tombolMenuHp = document.querySelector(".menu-toggle");
+        if (menuHp) menuHp.classList.remove("is-open");
+        if (tombolMenuHp) {
+            tombolMenuHp.classList.remove("is-active");
+            tombolMenuHp.setAttribute("aria-expanded", "false");
+        }
+
+        // Tampilkan popup di atas navbar dan menu hamburger
         document.getElementById(id).style.display = "flex";
     }
 
