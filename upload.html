@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Upload Foto Wisata</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 450px; margin: auto; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h3 { margin-top: 0; color: #333; text-align: center; }
+        label { font-weight: bold; font-size: 14px; display: block; margin-top: 15px; color: #555; }
+        input, select, button { width: 100%; padding: 12px; margin-top: 5px; box-sizing: border-box; border-radius: 6px; border: 1px solid #ccc; font-size: 15px; }
+        button { background: #2ea44f; color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        button:hover { background: #2c974b; }
+        #status { margin-top: 15px; text-align: center; font-weight: bold; font-size: 14px; }
+        #preview { width: 100%; max-height: 200px; object-fit: cover; margin-top: 10px; border-radius: 6px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>📸 Perbarui Foto Wisata</h3>
+        
+        <label>1. GitHub Token (Password):</label>
+        <input type="password" id="token" placeholder="Tempel kode ghp_... di sini">
+
+        <label>2. Pilih Foto yang Ingin Diganti:</label>
+        <select id="namaFile">
+            <!-- Sesuaikan daftar ini dengan nama file asli di GitHub Anda -->
+            <option value="wisata/monas.jpg">Foto Utama - Monas</option>
+            <option value="wisata/kotatua.jpg">Foto Utama - Kota Tua</option>
+            <option value="dalam.jpg">Thumbnail 1 (dalam.jpg)</option>
+            <option value="dalam1.jpg">Thumbnail 2 (dalam1.jpg)</option>
+        </select>
+
+        <label>3. Pilih Foto dari Galeri / Kamera HP:</label>
+        <input type="file" id="fileInput" accept="image/*" onchange="tampilkanPreview(event)">
+        <img id="preview" alt="Pratinjau Foto">
+
+        <button onclick="uploadKeGitHub()">🚀 Upload & Perbarui Foto</button>
+        <p id="status"></p>
+    </div>
+
+    <script>
+        // Simpan token otomatis di browser HP agar tidak perlu mengetik ulang terus
+        window.onload = function() {
+            const savedToken = localStorage.getItem('github_token_wisata');
+            if (savedToken) document.getElementById('token').value = savedToken;
+        };
+
+        function tampilkanPreview(event) {
+            const preview = document.getElementById('preview');
+            if (event.target.files.length > 0) {
+                preview.src = URL.createObjectURL(event.target.files[0]);
+                preview.style.display = 'block';
+            }
+        }
+
+        async function uploadKeGitHub() {
+            const token = document.getElementById('token').value.trim();
+            const path = document.getElementById('namaFile').value;
+            const file = document.getElementById('fileInput').files[0];
+            const status = document.getElementById('status');
+
+            if (!token || !file) {
+                status.style.color = "red";
+                status.innerText = "⚠️ Harap isi Token dan pilih foto terlebih dahulu!";
+                return;
+            }
+
+            // Simpan token di HP
+            localStorage.setItem('github_token_wisata', token);
+
+            status.style.color = "#d97706";
+            status.innerText = "⏳ Sedang mengunggah ke GitHub...";
+
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = async function () {
+                const base64Content = reader.result.split(',')[1];
+                const url = `https://github.com{path}`;
+
+                try {
+                    // Ambil informasi file lama (SHA) agar bisa ditimpa
+                    let sha = null;
+                    const getRes = await fetch(url, {
+                        headers: { 'Authorization': `token ${token}` }
+                    });
+                    
+                    if (getRes.ok) {
+                        const getData = await getRes.json();
+                        sha = getData.sha;
+                    }
+
+                    // Kirim foto baru
+                    const bodyData = {
+                        message: `Update ${path} via HP`,
+                        content: base64Content
+                    };
+                    if (sha) bodyData.sha = sha;
+
+                    const putRes = await fetch(url, {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `token ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(bodyData)
+                    });
+
+                    if (putRes.ok) {
+                        status.style.color = "green";
+                        status.innerText = "✅ Berhasil! Tunggu 1-2 menit lalu refresh web utama Anda.";
+                    } else {
+                        status.style.color = "red";
+                        status.innerText = "❌ Gagal! Pastikan Token benar dan nama file sesuai.";
+                    }
+                } catch (err) {
+                    status.style.color = "red";
+                    status.innerText = "❌ Terjadi kesalahan koneksi internet.";
+                }
+            };
+        }
+    </script>
+</body>
+</html>
