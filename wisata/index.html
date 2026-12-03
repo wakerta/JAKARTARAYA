@@ -682,8 +682,19 @@
     <div id="modal-kotatua" class="modal" onclick="tutupLuar(event, 'modal-kotatua')">
         <div class="modal-content">
             <span class="close-btn" onclick="tutupModal('modal-kotatua')">&times;</span>
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taman_Fatahillah%2C_Kota_Tua%2C_Jakarta.jpg" alt="Suasana Taman Fatahillah, Kawasan Kota Tua Jakarta">
-            <small>Foto: Alif Mikail — <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>
+               <!-- Gambar Utama -->
+            <div class="gallery-main">
+               <img id="main-gallery-img" src="../kotatua.jpg" alt="Galeri kotatua">
+</div>
+           <!-- Deretan Thumbnail -->
+<div class="gallery-thumbs">
+<img src="../dalam.jpg" onclick="gantiGambar(this)" class="thumb active">
+<img src="../dalam1.jpg" onclick="gantiGambar(this)" class="thumb">
+<img src="../dalam2.jpg" onclick="gantiGambar(this)" class="thumb">
+<img src="../dalam3.jpg" onclick="gantiGambar(this)" class="thumb">
+<img src="../dalam4.jpg" onclick="gantiGambar(this)" class="thumb">
+</div>
+            
             <h2>Kawasan Kota Tua Jakarta</h2>
             <p><strong>Lokasi:</strong> Pinangsia, Taman Sari, Jakarta Barat.</p>
             <h4>1. Sejarah Singkat</h4>
