@@ -688,7 +688,7 @@
 </div>
            <!-- Deretan Thumbnail -->
 <div class="gallery-thumbs">
-<img src="../kotatua1.jpg" onclick="gantiGambar(this)" class="thumb active">
+<img src="../kotatuas.jpg" onclick="gantiGambar(this)" class="thumb active">
 <img src="../kotatuat.jpg" onclick="gantiGambar(this)" class="thumb">
 <img src="../kotatuad.jpg" onclick="gantiGambar(this)" class="thumb">
 <img src="../kotatuaa.jpg" onclick="gantiGambar(this)" class="thumb">
@@ -1160,14 +1160,19 @@
 <!-- JAVASCRIPT UNTUK BUKA & TUTUP DETAIL SERTA GALERI -->
     <script>
         function gantiGambar(element) {
-            // Ubah sumber gambar utama sesuai thumbnail yang diklik
-            const mainImg = document.getElementById("main-gallery-img");
-            mainImg.src = element.src;
+    // Mencari gambar utama di dalam modal yang sama dengan thumbnail yang diklik
+    const modal = element.closest('.modal-content') || element.parentElement.parentElement;
+    const mainImg = modal.querySelector('img'); 
+    
+    if (mainImg) {
+        mainImg.src = element.src;
+    }
 
-            // Atur efek aktif pada thumbnail
-            document.querySelectorAll(".thumb").forEach(img => img.classList.remove("active"));
-            element.classList.add("active");
-        }
+    // Atur efek aktif pada thumbnail di dalam modal tersebut saja
+    modal.querySelectorAll(".thumb").forEach(img => img.classList.remove("active"));
+    element.classList.add("active");
+}
+
 
     function bukaModal(id) {
         // Pastikan menu hamburger tertutup saat detail destinasi dibuka
