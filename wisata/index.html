@@ -6,6 +6,39 @@
     <title>Jakarta Destinations</title>
 
     <style>
+                .search-wrapper {
+            max-width: 600px;
+            width: 90%;
+            margin: 25px auto 0 auto;
+        }
+
+        .search-wrapper .gsc-control-cse {
+            background-color: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        .search-wrapper .gsc-input-box {
+            border-radius: 30px !important;
+            border: 2px solid #ffffff !important;
+            padding: 4px 14px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .search-wrapper .gsc-search-button-v2 {
+            border-radius: 30px !important;
+            padding: 10px 22px !important;
+            margin-left: 8px !important;
+            background-color: #ff6b00 !important;
+            border-color: #ff6b00 !important;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-wrapper .gsc-search-button-v2:hover {
+            background-color: #e05e00 !important;
+        }
+
         .gallery-thumbs {
     display: flex !important;
     gap: 10px;
@@ -565,9 +598,12 @@
     <header class="hero">
         <h1>Jelajah Wisata Jakarta Raya</h1>
         <p>Temukan pesona sejarah, budaya, kuliner dan ikon kebanggaan ibu kota dalam satu perjalanan tak terlupakan.</p>
-    </header>
+    
+    <div class="search-wrapper"> 
     <script async src="https://cse.google.com/cse.js?cx=b3c96482a97544d6a"> </script>
 <div class="gcse-search"></div>
+       </div>
+    </header>
     <!-- Daftar Destinasi & Tiket -->
     <section id="destinations" class="section">
         <div class="section-title">
